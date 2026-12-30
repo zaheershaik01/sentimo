@@ -1,0 +1,41 @@
+{
+  "sbert_model": "sentence-transformers/all-mpnet-base-v2 (int8 ONNX)",
+  "n_estimators": 100,
+  "rule_depth": 1,
+  "test_rows": 2973,
+  "accuracy": 0.6825,
+  "macro_f1": 0.5092,
+  "accuracy_original_dataset": 0.6379,
+  "confusion_matrix": [
+    [
+      0,
+      6,
+      1,
+      15
+    ],
+    [
+      1,
+      463,
+      59,
+      157
+    ],
+    [
+      0,
+      94,
+      564,
+      360
+    ],
+    [
+      4,
+      115,
+      132,
+      1002
+    ]
+  ],
+  "labels": [
+    "Cannot Say",
+    "Negative",
+    "Positive",
+    "Neutral"
+  ]
+}

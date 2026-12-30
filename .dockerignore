@@ -1,0 +1,17 @@
+**/node_modules
+**/.venv
+**/.venv-light
+frontend/dist
+backend/*.db
+**/__pycache__
+model
+backend/models/*_features.npy
+backend/artifacts
+Sentiment
+ProductSentiment
+.ipynb_checkpoints
+*.ipynb
+Dataset
+results
+cleaned_data.csv
+backend/models/sbert/model.onnx

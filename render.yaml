@@ -1,0 +1,22 @@
+# Render Blueprint: New > Blueprint in the Render dashboard, then pick this repository.
+# Runs the whole app (React site + FastAPI + model) as one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: sentimo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true      # Render creates a long random value
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false              # you type it in the dashboard; never stored in the repository
+      - key: DATABASE_URL
+        sync: false              # the Neon Postgres connection string
+      - key: MAX_ROWS
+        value: "300"             # the free plan has 0.1 CPU, so keep CSV uploads small
+      - key: ORT_THREADS
+        value: "1"

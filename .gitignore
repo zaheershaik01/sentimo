@@ -1,0 +1,27 @@
+node_modules/
+frontend/dist/
+.venv/
+.venv-light/
+__pycache__/
+*.db
+.env
+Dataset/extra/
+backend/models/*_features.npy
+
+# Kept on this computer but not pushed: large, unused by the app, or private
+*.sqlite3
+model/
+Sentiment/
+ProductSentiment/
+manage.py
+database.txt
+Dataset/
+results/
+cleaned_data.csv
+.ipynb_checkpoints/
+*.ipynb
+graphs.py
+metrics_calculator.py
+
+# Joined SBERT model (111 MB, over GitHub's limit); its parts are committed instead
+backend/models/sbert/model.onnx

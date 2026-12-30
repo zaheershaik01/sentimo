@@ -1,0 +1,7 @@
+# Model files must never be changed by line-ending conversion
+*.part0 binary
+*.part1 binary
+*.onnx binary
+*.h5 binary
+*.npy binary
+*.pkl binary

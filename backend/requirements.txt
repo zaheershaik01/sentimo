@@ -1,0 +1,16 @@
+# Server (light: fits free 512 MB hosting). Training needs requirements-train.txt instead.
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+pydantic[email]==2.11.4
+sqlalchemy==2.0.40
+psycopg2-binary==2.9.13
+pyjwt==2.15.0
+numpy==2.2.5
+pandas==2.2.3
+onnxruntime==1.32.0
+tokenizers==0.23.3
+nltk==3.10.4
+h5py==3.13.0
+pyspellchecker==0.8.3
