@@ -5,6 +5,7 @@ services:
     name: sentimo
     runtime: docker
     plan: free
+    region: singapore          # next to the Neon database (Singapore) and closest to India
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
