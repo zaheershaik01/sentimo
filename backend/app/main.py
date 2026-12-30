@@ -118,7 +118,8 @@ class TextIn(BaseModel):
 
 
 # ---------------- routes ----------------
-@app.get("/api/health")
+# HEAD too: uptime monitors (e.g. UptimeRobot's free plan) check with HEAD requests
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     # self_check: SBERT similarity to the training machine on fixed sentences (should be about 1.0)
     return {"status": "ok", "model_ready": model.ready, "self_check": model.self_check}
@@ -231,7 +232,7 @@ STATIC_DIR = os.getenv("STATIC_DIR", os.path.join(os.path.dirname(__file__), "..
 if os.path.isdir(STATIC_DIR):
     app.mount("/assets", StaticFiles(directory=os.path.join(STATIC_DIR, "assets")), name="assets")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     def spa(path: str):
         root = os.path.realpath(STATIC_DIR)
         target = os.path.realpath(os.path.join(root, path))
